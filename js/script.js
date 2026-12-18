@@ -130,7 +130,7 @@ async function updateMinecraftStatus() {
   if (!countElements.length && !statusElements.length) return;
 
   try {
-    const data = await fetchJson("https://api.mcsrvstat.us/2/" + encodeURIComponent(config.serverInfo.serverIp));
+    const data = await fetchJson("https://api.mcsrvstat.us/3/" + encodeURIComponent(config.serverInfo.serverIp));
     const online = Boolean(data && data.online);
     const playerCount = online && data.players && Number.isFinite(data.players.online) ? data.players.online : 0;
     countElements.forEach((element) => { element.textContent = online ? String(playerCount) : "0"; });
