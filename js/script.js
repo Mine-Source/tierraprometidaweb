@@ -208,7 +208,7 @@ function renderStaff() {
 function configureContactForm() {
   const form = document.querySelector(".contact-form");
   if (!form) return;
-  form.action = "https://formsubmit.co/" + encodeURIComponent(config.contactPage.email);
+  form.action = "https://formsubmit.co/" + config.contactPage.email;
 
   const next = form.querySelector(".location-after-submit");
   if (next) next.value = window.location.origin + window.location.pathname + "?enviado=1";
