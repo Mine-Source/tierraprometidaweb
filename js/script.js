@@ -1,307 +1,239 @@
-/*
-Configuration
-------------------------
-If something doesn't work please contact me on discord (Astronawta#0012).
-*/
-
+/* TierraPrometida Network — site behaviour */
 const config = {
-    serverInfo: {
-        serverLogoImageFileName: "logo.png", /*This is a file name for logo in /images/ (If you upload new logo with other name, you must change this value)*/
-        serverName: "TierraPrometida", /*Server name*/
-        serverIp: "mc.tierraprometida.top", /*Server IP (if you want to add online user counter, you must have true the enable-status and enable-query of server.properties)*/
-        discordServerID: "648352532766261268" /*Your server ID (if you want to add online user counter, you must have enabled Discord server widget)*/
-    },
-
-    /*Admin-Team
-    ------------
-    If you want to create new group, you must add this structure to staff:
-    <nameOfGroup>: [
-        {
-            inGameName: "Astronavta",
-            rank: "Owner",
-            skinUrlOrPathToFile: "",
-            rankColor: ""
-        },
+  serverInfo: {
+    serverName: "TierraPrometida",
+    serverIp: "mc.tierraprometida.top",
+    discordServerID: "648352532766261268"
+  },
+  staff: {
+    "Dueños": [
+      { inGameName: "McOsa", rank: "Dueño", skinUrlOrPathToFile: "https://vzge.me/full/832/McOsa.png", rankColor: "#b94c4c" },
+      { inGameName: "DarkMortol", rank: "Dueño", skinUrlOrPathToFile: "", rankColor: "#b94c4c" }
+    ],
+    "Desarrolladores": [
+      { inGameName: "Notrox", rank: "Admin", skinUrlOrPathToFile: "", rankColor: "#397eae" }
+    ],
+    "Staff": [
+      { inGameName: "CarlosSoto", rank: "Moderador", skinUrlOrPathToFile: "", rankColor: "#99558d" }
+    ],
+    "Constructores": [
+      { inGameName: "Razzord", rank: "Builder", skinUrlOrPathToFile: "", rankColor: "#5269a9" }
     ]
-    then you must add this group with same name to atGroupsDefaultColors and set the color you want for the group.
-    You can also set a special color for a specific user, just put it in the rankColor of that user.
+  },
+  contactPage: { email: "minesourceinc@gmail.com" }
+};
 
-    All skins for original players are generate automaticaly. If you want to add skins to warez players, yout must add url for skin to skinUrlOrPathToFile
-        {
-            inGameName: "Astronavta",  <--- In-Game name
-            rank: "Owner",  <-- rank
-            skinUrlOrPathToFile: "",  <-- url or file path for skin image for warez players (if you have original minecraft leave it be empty)
-            rankColor: "rgba(255, 3, 3, 1)"  <-- special rank color
-        },
+const selectAll = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const setText = (selector, value) => selectAll(selector).forEach((element) => { element.textContent = value; });
 
-    If you want to change skin type replace userSKinTypeInAdminTeam with something you want from array in comments
-    */
-    userSKinTypeInAdminTeam: "full", /*[full, bust, head, face, front, frontFull, skin]*/
-    atGroupsDefaultColors: {
-        leaders: "rgba(255, 124, 124, 0.5)",
-        developers: "rgba(230, 83, 0, 0.5)",
-        helpers: "rgba(11, 175, 255, 0.5)",
-        builders: "rgba(247, 2, 176, 0.5)",
-    },
-    staff: {
-        dueños: [
-            {
-                inGameName: "McOsa",
-                rank: "Dueño",
-                skinUrlOrPathToFile: "https://vzge.me/full/832/McOsa.png",
-                rankColor: "rgba(255, 3, 3, 1)"
-            },
-            {
-                inGameName: "DarkMortol",
-                rank: "Dueño",
-                skinUrlOrPathToFile: "",
-                rankColor: "rgba(255, 3, 3, 1)"
-            }
-        ],
-        desarrolladores: [
-            {
-                inGameName: "Notrox",
-                rank: "Admin",
-                skinUrlOrPathToFile: "",
-                rankColor: "rgba(39, 172, 245, 0.8)"
-            }
-        ],
-        staff: [
-            {
-                inGameName: "CarlosSoto",
-                rank: "Moderador",
-                skinUrlOrPathToFile: "",
-                rankColor: "rgba(245, 39, 185, 0.8)"
-            }
-        ],
-        constructores: [
-            {
-                inGameName: "Razzord",
-                rank: "Builder",
-                skinUrlOrPathToFile: "",
-                rankColor: "rgba(39, 39, 245, 0.8)"
-            }
-        ]
-    },
-
-    /*
-    Contact form
-    ------------
-    To activate, you need to send the first email via the contact form and confirm it in the email.
-    Emails are sent via https://formsubmit.co/
-    */
-    contactPage: {
-        email: "minesourceinc@gmail.com"
-    }
+function configureSiteIdentity() {
+  setText(".server-name", config.serverInfo.serverName);
+  setText(".server-name-footer", config.serverInfo.serverName);
+  setText(".minecraft-server-ip, [data-server-ip]", config.serverInfo.serverIp);
+  selectAll(".logo-img").forEach((image) => { image.src = "images/logo.png"; });
+  selectAll("[data-current-year]").forEach((element) => {
+    element.textContent = String(new Date().getFullYear());
+  });
 }
 
-/*If you want to change website color go to /css/global.css and in :root {} is a color pallete (don't change names of variables, change only values)*/
+function configureMobileNavigation() {
+  selectAll(".hamburger").forEach((button) => {
+    const navbar = button.closest(".navbar");
+    const links = navbar ? navbar.querySelector(".links") : null;
+    if (!links) return;
 
+    const closeMenu = () => {
+      links.classList.remove("active");
+      navbar.classList.remove("active");
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-label", "Abrir menú");
+    };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*If you want everything to work as it should and you don't understand what is written here, don't touch it :D*/
-
-
-/*Mobile navbar (open, close)*/
-const navbar = document.querySelector(".navbar");
-const navbarLinks = document.querySelector(".links");
-const hamburger = document.querySelector(".hamburger");
-
-hamburger.addEventListener("click", () => {
-    navbar.classList.toggle("active");
-    navbarLinks.classList.toggle("active");
-})
-
-/*FAQs*/
-const accordionItemHeaders = document.querySelectorAll(".accordion-item-header");
-
-accordionItemHeaders.forEach(accordionItemHeader => {
-    accordionItemHeader.addEventListener("click", () => {
-        accordionItemHeader.classList.toggle("active");
-        const accordionItemBody = accordionItemHeader.nextElementSibling;
-
-        if(accordionItemHeader.classList.contains("active")) accordionItemBody.style.maxHeight = accordionItemBody.scrollHeight + "px";
-        else accordionItemBody.style.maxHeight = "0px";
+    button.addEventListener("click", () => {
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+      if (isOpen) closeMenu();
+      else {
+        button.setAttribute("aria-expanded", "true");
+        button.setAttribute("aria-label", "Cerrar menú");
+        links.classList.add("active");
+        navbar.classList.add("active");
+      }
     });
-});
 
-/*Config navbar*/
-const serverName = document.querySelector(".server-name");
-const serverLogo = document.querySelector(".logo-img");
-/*Config header*/
-const serverIp = document.querySelector(".minecraft-server-ip");
-const serverLogoHeader = document.querySelector(".logo-img-header");
-const discordOnlineUsers = document.querySelector(".discord-online-users");
-const minecraftOnlinePlayers = document.querySelector(".minecraft-online-players");
-/*Config contact*/
-const contactForm = document.querySelector(".contact-form");
-const inputWithLocationAfterSubmit = document.querySelector(".location-after-submit");
+    links.addEventListener("click", (event) => {
+      if (event.target.closest("a")) closeMenu();
+    });
 
-const getDiscordOnlineUsers = async () => {
-    try {
-        const discordServerId = config.serverInfo.discordServerID;
-
-        const apiWidgetUrl = `https://discord.com/api/guilds/${discordServerId}/widget.json`;
-        let response = await fetch(apiWidgetUrl);
-        let data = await response.json();
-
-        if(!data.presence_count) return "None";
-        else return (await data.presence_count);
-    } catch (e) {
-        return "None";
-    }
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
+    });
+  });
 }
 
-const getMinecraftOnlinePlayer = async () => {
-    try {
-        const serverIp = config.serverInfo.serverIp;
-
-        const apiUrl = `https://api.mcsrvstat.us/2/${serverIp}`;
-        let response = await fetch(apiUrl);
-        let data = await response.json();
-
-        return data.players.online;
-    } catch (e) {
-        console.log(e);
-        return "None";
-    }
+function copyTextFallback(value) {
+  const textArea = document.createElement("textarea");
+  textArea.value = value;
+  textArea.setAttribute("readonly", "");
+  textArea.style.position = "fixed";
+  textArea.style.opacity = "0";
+  document.body.appendChild(textArea);
+  textArea.select();
+  const copied = document.execCommand("copy");
+  textArea.remove();
+  return copied;
 }
 
-const getUuidByUsername = async (username) => {
-    try {
-        const usernameToUuidApi = `https://api.minetools.eu/uuid/${username}`;
-        let response = await fetch(usernameToUuidApi);
-        let data = await response.json();
-
-        return data.id;
-    } catch (e) {
-        console.log(e);
-        return "None";
-    }
-}
-
-const getSkinByUuid = async (username) => {
-    try {
-        const skinByUuidApi = `https://visage.surgeplay.com/${config.userSKinTypeInAdminTeam}/512/${await getUuidByUsername(username)}`;
-        let response = await fetch(skinByUuidApi);
-
-        if(response.status === 400) return `https://visage.surgeplay.com/${config.userSKinTypeInAdminTeam}/512/ec561538f3fd461daff5086b22154bce`;
-        else return skinByUuidApi;
-    } catch (e) {
-        console.log(e);
-        return "None";
-    }
-}
-
-/*IP copy only works if you have HTTPS on your website*/
-const copyIp = () => {
-    const copyIpButton = document.querySelector(".copy-ip");
-    const copyIpAlert = document.querySelector(".ip-copied");
-
-    copyIpButton.addEventListener("click", () => {
-        try {
-            navigator.clipboard.writeText(config.serverInfo.serverIp);
-    
-            copyIpAlert.classList.add("active");
-
-            setTimeout(() => {
-                copyIpAlert.classList.remove("active");
-            }, 5000);
-        } catch (e) {
-            console.log(e);
-            copyIpAlert.innerHTML = "An error has occurred!";
-            copyIpAlert.classList.add("active");
-            copyIpAlert.classList.add("error");
-
-            setTimeout(() => {
-                copyIpAlert.classList.remove("active");
-                copyIpAlert.classList.remove("error");
-            }, 5000);
+function configureIpCopy() {
+  selectAll(".copy-ip").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const value = config.serverInfo.serverIp;
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        } else {
+          copied = copyTextFallback(value);
         }
-    })
+      } catch (error) {
+        copied = copyTextFallback(value);
+      }
+
+      const section = button.closest("section");
+      const feedback = section ? section.querySelector(".ip-copied") : document.querySelector(".ip-copied");
+      if (feedback) {
+        feedback.textContent = copied ? "IP copiada. ¡Nos vemos dentro!" : "No se pudo copiar automáticamente. IP: " + value;
+        feedback.classList.toggle("error", !copied);
+        feedback.classList.add("active");
+        window.setTimeout(() => feedback.classList.remove("active", "error"), 3500);
+      }
+    });
+  });
 }
 
-const setDataFromConfigToHtml = async () => {
-    /*Set config data to navbar*/
-    serverName.innerHTML = config.serverInfo.serverName;
-    serverLogo.src = `images/` + config.serverInfo.serverLogoImageFileName;
-
-    /*Set config data to header*/
-    serverIp.innerHTML = config.serverInfo.serverIp;
-
-    let locationPathname = location.pathname;
-
-    if(locationPathname == "/" || locationPathname.includes("index")) {
-        copyIp();
-        /*Set config data to header*/
-        serverLogoHeader.src = `images/` + config.serverInfo.serverLogoImageFileName;
-        discordOnlineUsers.innerHTML = await getDiscordOnlineUsers();
-        minecraftOnlinePlayers.innerHTML = await getMinecraftOnlinePlayer();
-    } else if(locationPathname.includes("rules")) {
-        copyIp();
-    }
-    else if(locationPathname.includes("staff")) {
-        for (let team in config.staff) {
-            const atContent = document.querySelector(".at-content");
-            
-            const group = document.createElement("div");
-            group.classList.add("group");
-            group.classList.add(team);
-
-            const groupSchema = `
-                <h2 class="rank-title">${team.charAt(0).toUpperCase() + team.slice(1)}</h2>
-                <div class="users">
-                </div>
-            `;
-
-            group.innerHTML = groupSchema;
-
-            atContent.appendChild(group);
-
-            for (let j = 0; j < config.staff[team].length; j++) {
-                let user = config.staff[team][j];
-                const group = document.querySelector("." + team + " .users");
-
-                const userDiv = document.createElement("div");
-                userDiv.classList.add("user");
-
-                let userSkin = config.staff[team][j].skinUrlOrPathToFile;
-
-                if(userSkin == "") userSkin = await getSkinByUuid(user.inGameName);
-                let rankColor = config.atGroupsDefaultColors[team];
-
-                if(user.rankColor != "") {
-                    rankColor = user.rankColor;
-                }
-
-                const userDivSchema = `
-                    <img src="${await (userSkin)}" alt="${user.inGameName}">
-                    <h5 class="name">${user.inGameName}</h5>
-                    <p class="rank ${team}" style="background: ${rankColor}">${user.rank}</p>  
-                `;
-
-                userDiv.innerHTML = userDivSchema;
-                group.appendChild(userDiv);
-            }
-        }
-    } else if(locationPathname.includes("contact")) {
-        contactForm.action = `https://formsubmit.co/${config.contactPage.email}`;
-        discordOnlineUsers.innerHTML = await getDiscordOnlineUsers();
-        inputWithLocationAfterSubmit.value = location.href;
-    }
+async function fetchJson(url, timeoutMs = 5500) {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, { signal: controller.signal, cache: "no-store" });
+    if (!response.ok) throw new Error("Request failed: " + response.status);
+    return await response.json();
+  } finally {
+    window.clearTimeout(timeout);
+  }
 }
 
-setDataFromConfigToHtml();
+async function updateMinecraftStatus() {
+  const countElements = selectAll(".minecraft-online-players");
+  const statusElements = selectAll(".server-status");
+  const statusPills = selectAll(".status-pill");
+  if (!countElements.length && !statusElements.length) return;
+
+  try {
+    const data = await fetchJson("https://api.mcsrvstat.us/2/" + encodeURIComponent(config.serverInfo.serverIp));
+    const online = Boolean(data && data.online);
+    const playerCount = online && data.players && Number.isFinite(data.players.online) ? data.players.online : 0;
+    countElements.forEach((element) => { element.textContent = online ? String(playerCount) : "0"; });
+    statusElements.forEach((element) => { element.textContent = online ? "Servidor en línea" : "Servidor fuera de línea"; });
+    statusPills.forEach((element) => {
+      element.classList.toggle("is-offline", !online);
+      element.classList.toggle("is-online", online);
+    });
+  } catch (error) {
+    countElements.forEach((element) => { element.textContent = "—"; });
+    statusElements.forEach((element) => { element.textContent = "Estado no disponible"; });
+  }
+}
+
+async function updateDiscordStatus() {
+  const elements = selectAll(".discord-online-users");
+  if (!elements.length) return;
+  try {
+    const data = await fetchJson("https://discord.com/api/guilds/" + config.serverInfo.discordServerID + "/widget.json");
+    const onlineCount = Number.isFinite(data.presence_count) ? data.presence_count : 0;
+    elements.forEach((element) => { element.textContent = String(onlineCount); });
+  } catch (error) {
+    elements.forEach((element) => { element.textContent = "No disponible"; });
+  }
+}
+
+function renderStaff() {
+  const container = document.querySelector(".at-content");
+  if (!container) return;
+
+  Object.entries(config.staff).forEach(([teamName, members]) => {
+    if (!Array.isArray(members) || members.length === 0) return;
+
+    const group = document.createElement("section");
+    group.className = "group";
+    const heading = document.createElement("h2");
+    heading.className = "rank-title";
+    heading.textContent = teamName;
+    const users = document.createElement("div");
+    users.className = "users";
+    group.append(heading, users);
+
+    members.forEach((member) => {
+      const card = document.createElement("article");
+      card.className = "user";
+
+      const skin = document.createElement("img");
+      skin.alt = "Skin de Minecraft de " + member.inGameName;
+      skin.loading = "lazy";
+      skin.width = 100;
+      skin.height = 130;
+      skin.src = member.skinUrlOrPathToFile || ("https://mc-heads.net/body/" + encodeURIComponent(member.inGameName) + "/180");
+      skin.addEventListener("error", () => {
+        skin.src = "images/logo.png";
+        skin.classList.add("skin-fallback");
+      }, { once: true });
+
+      const name = document.createElement("h3");
+      name.className = "name";
+      name.textContent = member.inGameName;
+
+      const rank = document.createElement("p");
+      rank.className = "rank";
+      rank.textContent = member.rank;
+      if (member.rankColor) rank.style.backgroundColor = member.rankColor;
+
+      card.append(skin, name, rank);
+      users.appendChild(card);
+    });
+
+    container.appendChild(group);
+  });
+}
+
+function configureContactForm() {
+  const form = document.querySelector(".contact-form");
+  if (!form) return;
+  form.action = "https://formsubmit.co/" + encodeURIComponent(config.contactPage.email);
+
+  const next = form.querySelector(".location-after-submit");
+  if (next) next.value = window.location.origin + window.location.pathname + "?enviado=1";
+
+  if (new URLSearchParams(window.location.search).get("enviado") === "1") {
+    const notice = document.createElement("p");
+    notice.className = "form-success";
+    notice.setAttribute("role", "status");
+    notice.textContent = "Tu mensaje fue enviado. Gracias por contactar con TierraPrometida.";
+    form.prepend(notice);
+  }
+}
+
+function init() {
+  configureSiteIdentity();
+  configureMobileNavigation();
+  configureIpCopy();
+  renderStaff();
+  configureContactForm();
+  updateMinecraftStatus();
+  updateDiscordStatus();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init, { once: true });
+} else {
+  init();
+}
