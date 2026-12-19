@@ -11,7 +11,7 @@ window.TIERRA_CONFIG = {
   // Nombre y conexión al servidor de Minecraft.
   server: {
     name: "TierraPrometida",
-    ip: "mc.tierraprometida.top",
+    ip: "mc.tierraprometida.info",
     logo: "images/logo.png",
     statusApiBase: "https://api.mcsrvstat.us/3/"
   },
