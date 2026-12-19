@@ -2,14 +2,14 @@
 :root {
   --main-font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --main-color: #f1c66d;
-  --background-color: #090d14;
+  --background-color: #050505;
   --white-color: #f5f7fb;
-  --black-color: #05070b;
+  --black-color: #000000;
   --description-color: #a7b0bf;
   --green-color: #65e0ad;
-  --surface: #111824;
-  --surface-2: #172232;
-  --border-color: rgba(190, 205, 225, .13);
+  --surface: #111111;
+  --surface-2: #191919;
+  --border-color: rgba(255,255,255,.12);
   --accent-soft: rgba(241, 198, 109, .12);
   --content-width: 1200px;
   --page-gutter: clamp(22px, 5vw, 72px);
@@ -18,7 +18,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body {
   min-width: 320px; color: var(--white-color);
-  background: radial-gradient(ellipse at 10% 0%, rgba(49, 87, 112, .12), transparent 35%), var(--background-color);
+  background: radial-gradient(ellipse at 10% 0%, rgba(255,255,255,.025), transparent 35%), var(--background-color);
   font-family: var(--main-font); line-height: 1.65; overflow-x: hidden;
 }
 body, button, input, textarea { font-family: var(--main-font); }
@@ -58,7 +58,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 /* Navigation */
 .navbar {
   position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center;
-  width: 100%; min-height: 82px; padding: 13px var(--page-gutter); background: rgba(8, 12, 19, .86);
+  width: 100%; min-height: 82px; padding: 13px var(--page-gutter); background: rgba(5, 5, 5, .92);
   border-bottom: 1px solid var(--border-color); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   transition: background .2s ease, border-color .2s ease;
 }
@@ -98,7 +98,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 }
 #header::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, rgba(5, 9, 15, .96) 0%, rgba(5, 9, 15, .79) 48%, rgba(5, 9, 15, .38) 100%),
+  background: linear-gradient(90deg, rgba(0, 0, 0, .96) 0%, rgba(0, 0, 0, .82) 48%, rgba(0, 0, 0, .48) 100%),
               linear-gradient(0deg, rgba(9, 13, 20, .8), transparent 45%);
 }
 #header::after {
@@ -154,7 +154,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 #header .content .right.hero-aside {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 23px;
   height: auto; padding: 28px; border: 1px solid rgba(255,255,255,.14); border-radius: 26px;
-  background: rgba(9, 15, 24, .58); backdrop-filter: blur(10px); box-shadow: 0 25px 80px rgba(0,0,0,.2);
+  background: rgba(10, 10, 10, .82); backdrop-filter: blur(10px); box-shadow: 0 25px 80px rgba(0,0,0,.2);
 }
 .hero-logo-wrap { position: relative; display: grid; place-items: center; width: 100%; min-height: 180px; }
 .hero-logo-glow { position: absolute; width: 190px; height: 190px; border-radius: 50%; background: rgba(241,198,109,.15); filter: blur(32px); }
@@ -218,7 +218,7 @@ section:not(#header) .content {
 #minigames .section-heading .section-description { max-width: 620px; margin: 0 auto; }
 #minigames .content .game {
   display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px, 5vw, 68px);
-  width: 100%; padding: 22px; background: rgba(17,24,36,.78); border: 1px solid var(--border-color); border-radius: 24px;
+  width: 100%; padding: 22px; background: rgba(17,17,17,.92); border: 1px solid var(--border-color); border-radius: 24px;
 }
 #minigames .content .game:nth-child(even) .game-image-wrap { order: 2; }
 .game-image-wrap { position: relative; min-width: 0; overflow: hidden; border-radius: 17px; }
@@ -245,7 +245,7 @@ section:not(#header) .content {
 #features .section-heading .section-title { margin-top: 12px; }
 .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .feature-card {
-  padding: 27px; background: linear-gradient(145deg, rgba(21,31,46,.9), rgba(13,19,29,.9));
+  padding: 27px; background: linear-gradient(145deg, rgba(22,22,22,.96), rgba(10,10,10,.96));
   border: 1px solid var(--border-color); border-radius: 18px; transition: transform .2s ease, border-color .2s ease;
 }
 .feature-card:hover { transform: translateY(-4px); border-color: rgba(241,198,109,.35); }
@@ -257,14 +257,14 @@ section:not(#header) .content {
 .feature-card p { color: var(--description-color); font-size: 13px; line-height: 1.8; }
 
 /* Join instructions */
-#como-jugar { background: #0d131d; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+#como-jugar { background: #0b0b0b; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
 #como-jugar .content { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 75px; }
 .join-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 .join-copy .section-title { font-size: clamp(34px, 4vw, 48px); }
 .join-copy .section-description { max-width: 450px; }
 .server-address {
   display: flex; flex-wrap: wrap; align-items: center; gap: 13px; width: 100%; margin-top: 10px; padding: 15px;
-  background: #080d14; border: 1px solid rgba(241,198,109,.26); border-radius: 14px;
+  background: #080808; border: 1px solid rgba(241,198,109,.26); border-radius: 14px;
 }
 .address-label { flex-basis: 100%; color: #8190a3; font-size: 9px; font-weight: 900; letter-spacing: .16em; }
 .server-address code { flex: 1; color: var(--white-color); font-size: clamp(14px, 2vw, 18px); font-weight: 800; overflow-wrap: anywhere; }
@@ -304,7 +304,7 @@ section:not(#header) .content {
 #faq .content .info .section-title::before, #faq .content .info .section-title::after { display: none; }
 #faq .content .info .section-description { max-width: 450px; }
 #faq .content .accordion { display: flex; flex-direction: column; gap: 10px; }
-#faq .content .accordion .accordion-item { overflow: hidden; background: rgba(17,24,36,.75); border: 1px solid var(--border-color); border-radius: 13px; }
+#faq .content .accordion .accordion-item { overflow: hidden; background: rgba(17,17,17,.92); border: 1px solid var(--border-color); border-radius: 13px; }
 #faq .content .accordion .accordion-item .accordion-item-header {
   display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 18px 20px;
   color: var(--white-color); background: transparent; border: 0; font-size: 13px; font-weight: 800;
@@ -344,7 +344,7 @@ section:not(#header) .content {
 #rules .rules .rules-list .rule { padding: 12px 12px 12px 4px; color: var(--description-color); border-bottom: 1px solid var(--border-color); font-size: 13px; line-height: 1.8; }
 #rules .rules .rules-list .rule::marker { color: var(--main-color); font-weight: 900; }
 #rules .rules .rules-list .rule span { color: var(--main-color); }
-#join-server { min-width: 0; height: auto; background: #0d131d; border-top: 1px solid var(--border-color); }
+#join-server { min-width: 0; height: auto; background: #0b0b0b; border-top: 1px solid var(--border-color); }
 #join-server .content { display: flex; flex-direction: column; align-items: center; gap: 25px; text-align: center; }
 #join-server .content .section-title { max-width: 820px; color: var(--white-color); font-size: clamp(25px, 3vw, 38px); }
 #join-server .content .section-title span { color: var(--main-color); }
@@ -361,7 +361,7 @@ section:not(#header) .content {
 #staff .group .users { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
 #staff .group .users .user {
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px;
-  min-width: 0; padding: 20px 12px; background: rgba(17,24,36,.8); border: 1px solid var(--border-color); border-radius: 16px;
+  min-width: 0; padding: 20px 12px; background: rgba(17,17,17,.94); border: 1px solid var(--border-color); border-radius: 16px;
 }
 #staff .group .users .user img { width: 88px; height: 120px; max-width: 100%; object-fit: contain; image-rendering: pixelated; }
 #staff .group .users .user .name { color: var(--white-color); font-size: 13px; font-weight: 850; overflow-wrap: anywhere; }
@@ -374,12 +374,12 @@ section:not(#header) .content {
 #contacts .content .columns { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; align-items: start; }
 #contacts .content .columns .contact-form {
   display: flex; flex-direction: column; gap: 17px; padding: 25px;
-  background: rgba(17,24,36,.8); border: 1px solid var(--border-color); border-radius: 18px;
+  background: rgba(17,17,17,.94); border: 1px solid var(--border-color); border-radius: 18px;
 }
 #contacts .content .columns .contact-form .row { display: flex; flex-direction: column; gap: 7px; }
 #contacts .content .columns .contact-form .row label { color: #c4cfdd; font-size: 12px; font-weight: 700; }
 #contacts .content .columns .contact-form .row input, #contacts .content .columns .contact-form .row textarea {
-  width: 100%; padding: 13px 14px; color: var(--white-color); background: #0a1019;
+  width: 100%; padding: 13px 14px; color: var(--white-color); background: #0b0b0b;
   border: 1px solid var(--border-color); border-radius: 10px; font-size: 13px; transition: border-color .2s ease;
 }
 #contacts .content .columns .contact-form .row input:focus, #contacts .content .columns .contact-form .row textarea:focus { border-color: rgba(241,198,109,.55); outline-offset: 2px; }
@@ -393,7 +393,7 @@ section:not(#header) .content {
 #contacts .content .columns .url { text-decoration: none; }
 #contacts .content .columns .link {
   display: flex; flex-direction: column; gap: 15px; max-width: none; padding: 24px;
-  background: rgba(17,24,36,.8); border: 1px solid var(--border-color); border-radius: 18px;
+  background: rgba(17,17,17,.94); border: 1px solid var(--border-color); border-radius: 18px;
 }
 #contacts .content .columns .link h5 { color: var(--white-color); font-size: 15px; font-weight: 850; }
 #contacts .content .columns .link .link-description { display: flex; align-items: center; gap: 18px; }
@@ -408,7 +408,7 @@ section:not(#header) .content {
 /* Footer */
 #footer {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
-  width: 100%; padding: 26px var(--page-gutter); background: #070a10; border-top: 1px solid var(--border-color);
+  width: 100%; padding: 26px var(--page-gutter); background: #050505; border-top: 1px solid var(--border-color);
 }
 .footer-brand { display: flex; flex-direction: column; gap: 3px; }
 .footer-brand .brand { color: var(--white-color); font-size: 14px; font-weight: 900; }
@@ -486,3 +486,48 @@ section:not(#header) .content {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Final contrast pass: keep every interactive control visibly actionable. */
+.navbar .links .nav-discord,
+.navbar .links .nav-discord:visited {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 10px 15px; color: #111 !important;
+  background: var(--main-color) !important; border: 1px solid var(--main-color) !important;
+  border-radius: 10px; font-weight: 900;
+}
+.navbar .links .nav-discord:hover { color: #000 !important; background: #ffda8b !important; }
+#header .content .left .buttons .how-to-join,
+#join-server .content .buttons .join-discord,
+#join-server .content .buttons a.join-discord {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 9px;
+  min-height: 48px; padding: 0 21px; color: #f7f7f7 !important;
+  background: #242424 !important; border: 1px solid #666 !important;
+  border-radius: 11px; font-weight: 850; opacity: 1 !important; text-decoration: none !important;
+}
+#header .content .left .buttons .how-to-join:hover,
+#join-server .content .buttons .join-discord:hover,
+#join-server .content .buttons a.join-discord:hover {
+  color: #fff !important; background: #353535 !important; border-color: var(--main-color) !important;
+}
+#header .content .left .buttons .copy-ip,
+#join-server .content .buttons .copy-ip,
+#join-server .content .buttons button.copy-ip {
+  color: #111 !important; background: var(--main-color) !important;
+  border: 1px solid var(--main-color) !important; opacity: 1 !important; font-weight: 900;
+}
+#contacts .content .columns .contact-form .form-footer button,
+#contacts .content .columns .contact-form button[type="submit"] {
+  color: #111 !important; background: var(--main-color) !important;
+  border: 1px solid var(--main-color) !important; opacity: 1 !important; cursor: pointer;
+}
+#contacts .content .columns .contact-form .form-footer button:hover {
+  color: #000 !important; background: #ffda8b !important;
+}
+#discord .content .join-discord {
+  color: #fff !important; background: #5865f2 !important;
+  border: 1px solid #7d86ff !important; opacity: 1 !important;
+}
+#footer .social-links .link { color: #dedede !important; }
+a.text-link { color: var(--main-color) !important; }
+button:disabled, a[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
