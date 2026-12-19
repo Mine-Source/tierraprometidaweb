@@ -1,38 +1,29 @@
-/* TierraPrometida Network — site behaviour */
-const config = {
-  serverInfo: {
-    serverName: "TierraPrometida",
-    serverIp: "mc.tierraprometida.top",
-    discordServerID: "648352532766261268"
-  },
-  staff: {
-    "Dueños": [
-      { inGameName: "McOsa", rank: "Dueño", skinUrlOrPathToFile: "https://vzge.me/full/832/McOsa.png", rankColor: "#b94c4c" },
-      { inGameName: "DarkMortol", rank: "Dueño", skinUrlOrPathToFile: "", rankColor: "#b94c4c" }
-    ],
-    "Desarrolladores": [
-      { inGameName: "Notrox", rank: "Admin", skinUrlOrPathToFile: "", rankColor: "#397eae" }
-    ],
-    "Staff": [
-      { inGameName: "CarlosSoto", rank: "Moderador", skinUrlOrPathToFile: "", rankColor: "#99558d" }
-    ],
-    "Constructores": [
-      { inGameName: "Razzord", rank: "Builder", skinUrlOrPathToFile: "", rankColor: "#5269a9" }
-    ]
-  },
-  contactPage: { email: "minesourceinc@gmail.com" }
-};
-
+/* TierraPrometida Network — shared site behaviour */
+const config = window.TIERRA_CONFIG || {};
 const selectAll = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const setText = (selector, value) => selectAll(selector).forEach((element) => { element.textContent = value; });
 
 function configureSiteIdentity() {
-  setText(".server-name", config.serverInfo.serverName);
-  setText(".server-name-footer", config.serverInfo.serverName);
-  setText(".minecraft-server-ip, [data-server-ip]", config.serverInfo.serverIp);
-  selectAll(".logo-img").forEach((image) => { image.src = "images/logo.png"; });
+  const server = config.server || {};
+  setText(".server-name", server.name || "TierraPrometida");
+  setText(".server-name-footer", server.name || "TierraPrometida");
+  setText(".minecraft-server-ip, [data-server-ip]", server.ip || "");
+  selectAll(".logo-img, .logo-img-header").forEach((image) => {
+    if (server.logo) image.src = server.logo;
+  });
   selectAll("[data-current-year]").forEach((element) => {
     element.textContent = String(new Date().getFullYear());
+  });
+}
+
+function configureSiteLinks() {
+  const links = config.links || {};
+  selectAll("[data-config-link]").forEach((element) => {
+    const key = element.getAttribute("data-config-link");
+    const destination = links[key];
+    if (typeof destination === "string" && destination.trim()) {
+      element.setAttribute("href", destination);
+    }
   });
 }
 
@@ -86,7 +77,7 @@ function copyTextFallback(value) {
 function configureIpCopy() {
   selectAll(".copy-ip").forEach((button) => {
     button.addEventListener("click", async () => {
-      const value = config.serverInfo.serverIp;
+      const value = (config.server && config.server.ip) || "";
       let copied = false;
       try {
         if (navigator.clipboard && window.isSecureContext) {
@@ -129,8 +120,14 @@ async function updateMinecraftStatus() {
   const statusPills = selectAll(".status-pill");
   if (!countElements.length && !statusElements.length) return;
 
+  const server = config.server || {};
+  if (!server.ip || !server.statusApiBase) {
+    statusElements.forEach((element) => { element.textContent = "Estado no configurado"; });
+    return;
+  }
+
   try {
-    const data = await fetchJson("https://api.mcsrvstat.us/3/" + encodeURIComponent(config.serverInfo.serverIp));
+    const data = await fetchJson(server.statusApiBase + encodeURIComponent(server.ip));
     const online = Boolean(data && data.online);
     const playerCount = online && data.players && Number.isFinite(data.players.online) ? data.players.online : 0;
     countElements.forEach((element) => { element.textContent = online ? String(playerCount) : "0"; });
@@ -147,9 +144,10 @@ async function updateMinecraftStatus() {
 
 async function updateDiscordStatus() {
   const elements = selectAll(".discord-online-users");
-  if (!elements.length) return;
+  const discordId = config.community && config.community.discordServerId;
+  if (!elements.length || !discordId) return;
   try {
-    const data = await fetchJson("https://discord.com/api/guilds/" + config.serverInfo.discordServerID + "/widget.json");
+    const data = await fetchJson("https://discord.com/api/guilds/" + encodeURIComponent(discordId) + "/widget.json");
     const onlineCount = Number.isFinite(data.presence_count) ? data.presence_count : 0;
     elements.forEach((element) => { element.textContent = String(onlineCount); });
   } catch (error) {
@@ -161,7 +159,7 @@ function renderStaff() {
   const container = document.querySelector(".at-content");
   if (!container) return;
 
-  Object.entries(config.staff).forEach(([teamName, members]) => {
+  Object.entries(config.staff || {}).forEach(([teamName, members]) => {
     if (!Array.isArray(members) || members.length === 0) return;
 
     const group = document.createElement("section");
@@ -184,7 +182,7 @@ function renderStaff() {
       skin.height = 130;
       skin.src = member.skinUrlOrPathToFile || ("https://mc-heads.net/body/" + encodeURIComponent(member.inGameName) + "/180");
       skin.addEventListener("error", () => {
-        skin.src = "images/logo.png";
+        skin.src = (config.server && config.server.logo) || "images/logo.png";
         skin.classList.add("skin-fallback");
       }, { once: true });
 
@@ -208,7 +206,8 @@ function renderStaff() {
 function configureContactForm() {
   const form = document.querySelector(".contact-form");
   if (!form) return;
-  form.action = "https://formsubmit.co/" + config.contactPage.email;
+  const email = config.contact && config.contact.email;
+  if (email) form.action = "https://formsubmit.co/" + email;
 
   const next = form.querySelector(".location-after-submit");
   if (next) next.value = window.location.origin + window.location.pathname + "?enviado=1";
@@ -224,6 +223,7 @@ function configureContactForm() {
 
 function init() {
   configureSiteIdentity();
+  configureSiteLinks();
   configureMobileNavigation();
   configureIpCopy();
   renderStaff();
