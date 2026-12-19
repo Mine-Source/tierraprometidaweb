@@ -8,7 +8,7 @@
   <link rel="icon" href="images/logo.png">
   <meta name="description" content="Conéctate con TierraPrometida Network. Escríbenos para solicitar ayuda, resolver dudas o contactar con nuestro equipo.">
   <meta name="author" content="TierraPrometida Network">
-  <meta name="theme-color" content="#090d14">
+  <meta name="theme-color" content="#050505">
 
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/pages/contact.css">
@@ -33,9 +33,9 @@
 
     <div class="links" id="primary-navigation">
       <a href="index.html" class="link">Inicio</a>
-      <a href="https://wiki.tierraprometida.info" class="link">Wiki</a>
-      <a href="https://tienda.tierraprometida.info" class="link">Tienda</a>
-      <a href="https://bans.tierraprometida.info" class="link">Sanciones</a>
+      <a href="https://wiki.tierraprometida.info" data-config-link="wiki" class="link">Wiki</a>
+      <a href="https://tienda.tierraprometida.info" data-config-link="store" class="link">Tienda</a>
+      <a href="https://bans.tierraprometida.info" data-config-link="punishments" class="link">Sanciones</a>
       <a href="reglas.html" class="link">Reglas</a>
       <a href="staff.html" class="link">Staff</a>
       <a href="contacto.html" class="link active" aria-current="page">Contacto</a>
@@ -89,7 +89,7 @@
           </div>
         </form>
 
-        <a href="https://discord.com/invite/avuTsMUd4r" class="url discord-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://discord.com/invite/avuTsMUd4r" data-config-link="discord" class="url discord-link" target="_blank" rel="noopener noreferrer">
           <div class="link">
             <h5>Únete a nuestro Discord</h5>
             <div class="link-description">
@@ -112,12 +112,13 @@
   <footer id="footer">
     <p class="copyright">&copy; <span data-current-year>2026</span> <span class="server-name-footer">TierraPrometida</span>. Todos los derechos reservados.</p>
     <div class="social-links">
-        <a href="https://www.tiktok.com/@mc_tierraprometida?is_from_webapp=1&sender_device=pc" class="link tiktok-link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i></a>
-        <a href="https://www.youtube.com/@tierraprometidanetwork/videos" class="link youtube-link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
-        <a href="https://discord.com/invite/avuTsMUd4r" class="link discord-link-footer" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord"></i></a>
+        <a href="https://www.tiktok.com/@mc_tierraprometida" data-config-link="tiktok" data-config-link="tiktok" class="link tiktok-link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://www.youtube.com/@tierraprometidanetwork/videos" data-config-link="youtube" class="link youtube-link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://discord.com/invite/avuTsMUd4r" data-config-link="discord" class="link discord-link-footer" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord"></i></a>
     </div>
   </footer>
 <script src="https://kit.fontawesome.com/cbf5ee59c8.js" crossorigin="anonymous" defer></script>
+  <script src="js/site-config.js" defer></script>
   <script src="js/script.js" defer></script>
 </body>
 
